@@ -62,7 +62,7 @@ input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.
 .chips span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;cursor:pointer;min-height:44px}
 .chips input:checked+span{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .chips input:focus-visible+span{outline:3px solid var(--thread);outline-offset:2px}
-.ok{display:none;font-weight:600;margin:0}.sent form>:not(.ok){display:none}.sent .ok{display:block}
+.err{display:none;font-weight:600;margin:0;color:#d13b2e}.ok{display:none;font-weight:600;margin:0}.sent form>:not(.ok){display:none}.sent .ok{display:block}
 .panel .btn.ghost{margin-top:14px;width:100%;color:var(--ink)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media (min-width:760px){
@@ -96,13 +96,16 @@ input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
  <div class="back" data-close></div>
  <div class="panel"><div class="grab"></div><h2 id="st">Start a project</h2>
-  <div id="fh"><form>
+  <div id="fh"><form name="start-project" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+   <input type="hidden" name="form-name" value="start-project">
+   <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
    <fieldset class="chips"><legend>What do you need?</legend>
-    <label><input type="checkbox"><span>Website or app</span></label><label><input type="checkbox"><span>AI or automation</span></label><label><input type="checkbox"><span>A problem to solve</span></label><label><input type="checkbox"><span>Something else</span></label></fieldset>
-   <label>Your name<input name="n" required autocomplete="name"></label>
-   <label>Email or phone<input name="c" required autocomplete="email"></label>
-   <label>Tell us a little<textarea name="m" rows="3"></textarea></label>
+    <label><input type="checkbox" name="need" value="Website or app"><span>Website or app</span></label><label><input type="checkbox" name="need" value="AI or automation"><span>AI or automation</span></label><label><input type="checkbox" name="need" value="A problem to solve"><span>A problem to solve</span></label><label><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></fieldset>
+   <label>Your name<input name="name" required autocomplete="name"></label>
+   <label>Email or phone<input name="contact" required autocomplete="email"></label>
+   <label>Tell us a little<textarea name="message" rows="3"></textarea></label>
    <button class="btn" type="submit">Send request</button>
+   <p class="err" role="alert">Could not send. Check your connection and try again.</p>
    <p class="ok" role="status">Request sent. We will reply soon.</p>
   </form></div>
   <button class="btn ghost" data-close>Close</button></div>
@@ -160,10 +163,10 @@ var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestA
 addEventListener('resize',build);
 // sheet
 var sh=$('#sheet'),last=null;
-function open(){last=document.activeElement;sh.classList.add('open');document.body.style.overflow='hidden';if(innerWidth>=760){var i=sh.querySelector('input[name=n]');i&&i.focus()}}
+function open(){last=document.activeElement;sh.classList.add('open');document.body.style.overflow='hidden';if(innerWidth>=760){var i=sh.querySelector('input[name=name]');i&&i.focus()}}
 function close(){sh.classList.remove('open');document.body.style.overflow='';last&&last.focus()}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-close]');if(!t)return;t.hasAttribute('data-open')?open():close()});
-$('#fh form').addEventListener('submit',function(e){e.preventDefault();$('#fh').classList.add('sent')});
+var fm=$('#fh form');fm.addEventListener('submit',function(e){e.preventDefault();var b=fm.querySelector('button[type=submit]'),er=fm.querySelector('.err');er.style.display='none';b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fm)).toString()}).then(function(r){if(!r.ok)throw 0;$('#fh').classList.add('sent')}).catch(function(){er.style.display='block'}).then(function(){b.disabled=false;b.textContent='Send request'})});
 build();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
 })();
 </script>
