@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sutra — technology, tied together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--ink:#141838;--mute:#4f5578;--line:#d9dcee;--thread:#ff7a2f;--surface:#fff;--brand:#2b3aa0;--on-brand:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1230;--ink:#eef0ff;--mute:#aab0d6;--line:#2a2f64;--surface:#181c45;--brand:#8c9cff;--on-brand:#0f1230;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1230;--ink:#eef0ff;--mute:#aab0d6;--line:#2a2f64;--surface:#181c45;--brand:#8c9cff;--on-brand:#0f1230;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{--tint:var(--bg);margin:0;color:var(--ink);background:color-mix(in srgb,var(--bg) 84%,var(--tint));transition:background .7s,color .7s;font:400 1.0625rem/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body[data-c="1"]{--tint:#8b8fb5}body[data-c="2"]{--tint:#5c6cff}body[data-c="3"]{--tint:#2fd1a0}body[data-c="4"]{--tint:#ff5c7a}body[data-c="5"]{--tint:#3db8ff}body[data-c="6"]{--tint:#ffc24a}
+body[data-c="7"]{background:var(--ink);color:var(--bg)}
+h1,h2{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--thread);outline-offset:3px;border-radius:8px}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
+.logo{font:800 1.45rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--thread);margin-left:3px}
+.btn{font:600 1rem "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:14px 24px;min-height:48px;cursor:pointer;background:var(--thread);color:#1a1000;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+#story{position:relative;height:800vh;height:800svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;padding:84px 22px 112px 64px;overflow:hidden}
+#g{position:fixed;left:0;top:0;z-index:15;pointer-events:none;overflow:visible}
+#g .hit{pointer-events:auto;cursor:pointer}
+#thb{fill:none;stroke:currentColor;stroke-opacity:.14;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+#th{fill:none;stroke:var(--thread);stroke-width:4;stroke-linecap:round}
+#hd{fill:var(--thread);stroke:var(--bg);stroke-width:3}
+.n circle{fill:transparent;stroke:currentColor;stroke-opacity:.35;stroke-width:2.5;stroke-dasharray:3 4;transition:fill .4s,stroke .4s}
+.n text{display:none;font:500 13px "Instrument Sans",sans-serif;fill:currentColor;opacity:.5;transition:opacity .4s}
+.n.lit circle{fill:var(--thread);stroke:var(--thread);stroke-opacity:1;stroke-dasharray:none}
+.n.cur text{opacity:1;font-weight:600}
+.txt{display:grid;align-content:center;max-width:40rem}
+.txt article{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s;pointer-events:none}
+.txt article.on{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:clamp(3.1rem,13vw,6.6rem)}
+h2{font-size:clamp(2.2rem,8.5vw,4.4rem)}
+.txt p{margin:16px 0 0;font-size:clamp(1.05rem,3.4vw,1.3rem);max-width:30ch;opacity:.8}
+.txt .btn{margin-top:24px}
+.hint{display:inline-block;margin-top:22px;font-weight:600;font-size:.95rem;opacity:.7}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:25;display:flex;align-items:center;gap:6px;padding:8px;border-radius:26px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 30px rgba(10,12,50,.2)}
+.dock .step{width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.dock .step svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock .step:disabled{opacity:.3}
+.dock .cnt{flex:1;text-align:center;font-weight:600;font-size:.9rem;color:var(--mute)}
+.dock .btn{padding:0 20px;min-height:48px}
+.rail{display:none}
+footer{position:relative;padding:48px 22px calc(env(safe-area-inset-bottom,0px) + 48px);background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.sheet{position:fixed;inset:0;z-index:40;display:none}.sheet.open{display:block}
+.sheet .back{position:absolute;inset:0;background:rgba(8,10,40,.55)}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow:auto;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:14px 20px calc(env(safe-area-inset-bottom,0px) + 24px);animation:up .28s ease-out}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+.panel h2{font-size:1.9rem;margin-bottom:16px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.chips legend{font-weight:600;font-size:.95rem;margin-bottom:8px;padding:0}
+.chips label{display:block}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;cursor:pointer;min-height:44px}
+.chips input:checked+span{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.chips input:focus-visible+span{outline:3px solid var(--thread);outline-offset:2px}
+.ok{display:none;font-weight:600;margin:0}.sent form>:not(.ok){display:none}.sent .ok{display:block}
+.panel .btn.ghost{margin-top:14px;width:100%;color:var(--ink)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:760px){
+ .stage{padding:96px 56px 56px 250px}
+ .n text{display:block}
+ .dock{display:none}
+ footer{padding:48px 56px}
+ .panel{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:540px;border-radius:28px;animation:none}.grab{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-c="0">
+<header><a class="logo" href="#top" aria-label="Sutra">sutra<i></i></a><button class="btn" data-open>Start a project</button></header>
+
+<svg id="g" role="navigation" aria-label="Story chapters"><path id="thb"/><path id="th"/><g id="nodes"></g><circle id="hd" r="7"/></svg>
+<div id="story">
+ <div class="stage">
+    <div class="txt" id="txt" aria-live="polite"></div>
+ </div>
+</div>
+<footer><span>© 2026 Sutra. Technology, tied together.</span><button class="btn" data-open>Start a project</button></footer>
+
+<nav class="dock" aria-label="Story controls">
+ <button class="step" id="prev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <span class="cnt" id="cnt">1 / 8</span>
+ <button class="step" id="next" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ <button class="btn" data-open>Start</button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+ <div class="back" data-close></div>
+ <div class="panel"><div class="grab"></div><h2 id="st">Start a project</h2>
+  <div id="fh"><form>
+   <fieldset class="chips"><legend>What do you need?</legend>
+    <label><input type="checkbox"><span>Website or app</span></label><label><input type="checkbox"><span>AI or automation</span></label><label><input type="checkbox"><span>A problem to solve</span></label><label><input type="checkbox"><span>Something else</span></label></fieldset>
+   <label>Your name<input name="n" required autocomplete="name"></label>
+   <label>Email or phone<input name="c" required autocomplete="email"></label>
+   <label>Tell us a little<textarea name="m" rows="3"></textarea></label>
+   <button class="btn" type="submit">Send request</button>
+   <p class="ok" role="status">Request sent. We will reply soon.</p>
+  </form></div>
+  <button class="btn ghost" data-close>Close</button></div>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg';
+var C=[
+['Technology,<br>tied together.','Sutra finds the problems your customers face and builds smart solutions for them.','h1'],
+['Customers lose time to small problems.','Long waits, paperwork, unanswered messages. Each one frustrates people and costs you business.'],
+['Websites and apps people enjoy using.','Fast, clear and easy on any phone or screen.'],
+['Let software do the repeat work.','Automation and AI take the boring tasks so your day is for people.'],
+['A smart fix for your exact problem.','Tell us what frustrates your customers. We design a simple, custom solution and build it with you.'],
+['Your data, safe and readable.','Secure storage and simple dashboards, so the numbers make sense.'],
+['A real person when something breaks.','We stay after launch, with fast answers and regular check-ins.'],
+['Now it’s tied together.','Tell us your problem and we will tie together a smart solution, from first idea to long after launch.','end']];
+var NM=['Sutra','Problems','Websites and apps','AI and automation','Smart solutions','Cloud and data','Support','Your turn'];
+var txt=$('#txt'),story=$('#story'),svg=$('#g'),th=$('#th'),thb=$('#thb'),hd=$('#hd'),ng=$('#nodes');
+var arts=C.map(function(c,i){var a=document.createElement('article');var t=c[2]==='h1'?'h1':'h2';
+ a.innerHTML='<'+t+'>'+c[0]+'</'+t+'><p>'+c[1]+'</p>'+(i===0?'<span class="hint">Scroll to follow the thread</span>':'')+(c[2]==='end'?'<button class="btn" data-open>Start a project</button>':'');
+ txt.appendChild(a);return a});
+function pth(pts){var d='M'+pts[0][0]+' '+pts[0][1];for(var i=0;i<pts.length-1;i++){var a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],e=pts[i+2]||c;
+ d+=' C'+(b[0]+(c[0]-a[0])/6)+' '+(b[1]+(c[1]-a[1])/6)+' '+(c[0]-(e[0]-b[0])/6)+' '+(c[1]-(e[1]-b[1])/6)+' '+c[0]+' '+c[1]}return d}
+function plen(pts){var p=document.createElementNS(NS,'path');p.setAttribute('d',pth(pts));return p.getTotalLength()}
+var Lf=1,L=[],nodes=[],cur=-1,all=[];
+function build(){
+ var wide=innerWidth>=760,H=innerHeight,w=wide?230:44,bx=wide?44:20,top=wide?110:92,bot=H-(wide?60:120),amp=wide?8:6;
+ svg.setAttribute('width',w);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+w+' '+H);
+ all=C.map(function(_,i){return [bx+(i%2?amp:-amp),top+i*(bot-top)/7]});
+ var d=pth(all);th.setAttribute('d',d);thb.setAttribute('d',d);Lf=th.getTotalLength();
+ L=all.map(function(_,i){return i?plen(all.slice(0,i+1)):0});
+ th.style.strokeDasharray=Lf+' '+Lf;ng.innerHTML='';
+ nodes=all.map(function(q,i){var g=document.createElementNS(NS,'g');g.setAttribute('class','n');
+  var c=document.createElementNS(NS,'circle');c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1]);c.setAttribute('r',i&&i<7?8:10);
+  var t=document.createElementNS(NS,'text');t.setAttribute('x',q[0]+22);t.setAttribute('y',q[1]+5);t.textContent=NM[i];
+  var h=document.createElementNS(NS,'circle');h.setAttribute('class','hit');h.setAttribute('cx',q[0]);h.setAttribute('cy',q[1]);h.setAttribute('r',18);h.setAttribute('style','fill:transparent;stroke:none');
+  h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-label',NM[i]);
+  h.onclick=function(){go(i)};h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}};
+  g.appendChild(c);g.appendChild(t);g.appendChild(h);ng.appendChild(g);return g});
+ cur=-1;update();
+}
+function update(){
+ var r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/tot)),x=Math.min(7.999,p*8),c=Math.floor(x),t=x-c;
+ if(c!==cur){cur=c;document.body.dataset.c=c;arts.forEach(function(a,i){a.classList.toggle('on',i===c)});$('#cnt').textContent=(c+1)+' / 8';$('#prev').disabled=c===0;$('#next').disabled=c===7}
+ var a=L[c],b=c<7?L[c+1]:Lf,dl=a+(b-a)*t;
+ th.style.strokeDashoffset=Lf-dl;var pt=th.getPointAtLength(dl);hd.setAttribute('cx',pt.x);hd.setAttribute('cy',pt.y);
+ nodes.forEach(function(g,i){g.classList.toggle('lit',i===0||dl>=L[i]-.5);g.classList.toggle('cur',i===c)});
+}
+function go(i){var tot=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+(Math.max(0,Math.min(7,i))+.06)/8*tot,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
+$('#prev').onclick=function(){go(cur-1)};$('#next').onclick=function(){go(cur+1)};
+addEventListener('keydown',function(e){if($('#sheet').classList.contains('open')){if(e.key==='Escape')close();return}
+ if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='PageDown'){if(cur<7){e.preventDefault();go(cur+1)}}if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'){if(cur>0){e.preventDefault();go(cur-1)}}});
+var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
+addEventListener('resize',build);
+// sheet
+var sh=$('#sheet'),last=null;
+function open(){last=document.activeElement;sh.classList.add('open');document.body.style.overflow='hidden';if(innerWidth>=760){var i=sh.querySelector('input[name=n]');i&&i.focus()}}
+function close(){sh.classList.remove('open');document.body.style.overflow='';last&&last.focus()}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-close]');if(!t)return;t.hasAttribute('data-open')?open():close()});
+$('#fh form').addEventListener('submit',function(e){e.preventDefault();$('#fh').classList.add('sent')});
+build();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+})();
+</script>
+</body>
+</html>
